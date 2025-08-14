@@ -45,23 +45,33 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
                       children: [
                         Text(
                           "Today",
-                          style: TextStyle(color: Colors.white, fontSize: 25),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                        Text("6 Tasks", style: TextStyle(color: Colors.white)),
+                        Text(
+                          "${todoList.length} Tasks",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                     SizedBox(
                       height: 50,
                       width: 150,
                       child: ElevatedButton(
-                        onPressed: () async{
+                        onPressed: () async {
                           Todo? todo = await Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => InsertTodoScreen(),
                             ),
                           );
-                          if (todo !=null){
+                          if (todo != null) {
                             todoList.add(todo);
                             setState(() {});
                           }
@@ -113,10 +123,11 @@ class _TodoHomeScreenState extends State<TodoHomeScreen> {
                             color: Color(0xFFF1E4FE),
                             elevation: 5,
                             child: ListTile(
-                              contentPadding: EdgeInsets.all(10),
-                              leading: Text(
-                                "${todo.fromDate}-${todo.endDate}",
-                                style: TextStyle(fontSize: 16),
+                              leading: Flexible(
+                                child: Text(
+                                  "${todo.fromDate}\nto\n${todo.endDate}",
+                                  style: TextStyle(fontSize: 14),
+                                ),
                               ),
                               title: Text(
                                 todo.title,
