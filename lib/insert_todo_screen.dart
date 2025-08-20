@@ -52,27 +52,7 @@ class _InsertTodoScreenState extends State<InsertTodoScreen> {
     );
   }
 
-  void _submitForm() {
-    if (_formKey.currentState!.validate()) {
-      final fromDate = fromDateController.text.trim();
-      final endDate = endDateController.text.trim();
-      final title = titleController.text.trim();
-      final subtitle = subtitleController.text.trim();
-      final status = statusController.text.trim();
 
-
-      debugPrint("From Date: $fromDate");
-      debugPrint("End Date: $endDate");
-      debugPrint("Title: $title");
-      debugPrint("Subtitle: $subtitle");
-      debugPrint("Status: $status");
-
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Form Submitted Successfully")),
-      );
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
